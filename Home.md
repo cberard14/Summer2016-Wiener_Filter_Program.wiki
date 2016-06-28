@@ -12,4 +12,8 @@ The goal of the program is then to extract the raw signal by forming the Wiener 
 #### June 28, 2016
 Wiki entry and Git repository created. Test files can be found in the "Readfiles" directory, source code in the "src" directory, headers in the "include" directory. 
 
-The Readfiles directory contains a matrix "ds1nolense.txt" which serves as the raw data. Each row in this matrix is a realization (or measurement) of some simulated process. For brevity, the main program works with the first row only. Similarly, there is a noise matrix "noise.txt" whose rows are measurements, and so we only work with the first row to keep the example simple. 
+The Readfiles directory contains a matrix "rawsignal.txt" which serves as the raw data. Each row in this matrix is a realization (or measurement) of some simulated process. For brevity, the main program works with the first row only. Similarly, there is a noise matrix "noise.txt" whose rows are measurements, and so we only work with the first row to keep the example simple. The vector "transformation.txt" is the vector we wish to convolve with one row of the rawsignal.txt data. 
+
+After grabbing the first row of the raw signal data, and noise data, the observable vector is formed by convolving the raw signal with the transformation vector, and then adding the noise. 
+
+Then, the autocovariance matrices for the raw signal and the noise vectors are created, and used to form the Wiener Filter. 
