@@ -25,3 +25,6 @@ After grabbing the first row of the raw signal data, and noise data, the observa
 Then, the autocovariance matrices for the raw signal and the noise vectors are created, and used to form the Wiener Filter. The result of this filtering is shown below:
 
 ![recovered vs raw](https://s32.postimg.org/8pnbsanrp/recoveredvsraw.png)
+
+## Known Issues
+Autocovariance matrices are not positive definite!
