@@ -8,6 +8,13 @@ This program takes a signal, transformation, and noise vector and forms the tran
 
 The goal of the program is then to extract the raw signal by forming the Wiener Filter, which is a function of the transformation vector's circulant matrix, and the autocovariance matrices of the raw signal and noise. In our case, these matrices can all be calculated explicitly -- in practice, often models will be required to produce these matrices. 
 
+### How to Run
+This program currently works on Scinet's BGQ. After loading the appropriate modules and file paths (which can be found by doing a module show on elemental version 0.85), this folder as it is should compile. 
+
+The command to run it (in a debugjob) is:
+
+runjob --np 1 --ranks-per-node=1 --cwd=$PWD : $PWD/WF1D --raw ./Readfiles/rawsignal.txt --noise       ./Readfiles/noise.txt --transformation ./Readfiles/transformation.txt --print_intermediate true 
+
 ### Updates
 #### June 28, 2016 (& Coverage of past work)
 Wiki entry and Git repository created. Test files can be found in the "Readfiles" directory, source code in the "src" directory, headers in the "include" directory. 
