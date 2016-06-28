@@ -14,6 +14,14 @@ Wiki entry and Git repository created. Test files can be found in the "Readfiles
 
 The Readfiles directory contains a matrix "rawsignal.txt" which serves as the raw data. Each row in this matrix is a realization (or measurement) of some simulated process. For brevity, the main program works with the first row only. Similarly, there is a noise matrix "noise.txt" whose rows are measurements, and so we only work with the first row to keep the example simple. The vector "transformation.txt" is the vector we wish to convolve with one row of the rawsignal.txt data. 
 
-After grabbing the first row of the raw signal data, and noise data, the observable vector is formed by convolving the raw signal with the transformation vector, and then adding the noise. 
+After grabbing the first row of the raw signal data, and noise data, the observable vector is formed by convolving the raw signal with the transformation vector, and then adding the noise, as shown in the following five plots:
 
-Then, the autocovariance matrices for the raw signal and the noise vectors are created, and used to form the Wiener Filter. 
+![Raw signal](https://s32.postimg.org/prlicbqmd/raw.png)
+![transformation vector](https://s31.postimg.org/7v5ktjfwr/transformationvector.png)
+![noise](https://s32.postimg.org/en227hiph/noise.png)
+![convolution with raw](https://s32.postimg.org/fqbbl2pjp/transconvolvedwithraw.png)
+![observable](https://s32.postimg.org/4m5y600sl/convolvedsigplusnoise.png)
+
+Then, the autocovariance matrices for the raw signal and the noise vectors are created, and used to form the Wiener Filter. The result of this filtering is shown below:
+
+![recovered vs raw](https://s32.postimg.org/8pnbsanrp/recoveredvsraw.png)
