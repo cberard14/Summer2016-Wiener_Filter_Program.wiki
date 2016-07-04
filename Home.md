@@ -28,9 +28,10 @@ Wiki entry and Git repository created. Test files can be found in the "Readfiles
 
 The Readfiles directory contains a matrix "rawsignal.txt" which serves as the raw data. Each row in this matrix is a realization (or measurement) of some simulated process. For brevity, the main program works with the first row only. Similarly, there is a noise matrix "noise.txt" whose rows are measurements, and so we only work with the first row to keep the example simple. The vector "transformation.txt" is the vector we wish to convolve with one row of the rawsignal.txt data. 
 
-After grabbing the first row of the raw signal data, and noise data, the observable vector is formed by convolving the raw signal with the transformation vector, and then adding the noise, as shown in the following five plots:
+After grabbing the first row of the raw signal data, and noise data, the observable vector is formed by convolving the raw signal with the transformation vector, and then adding the noise, as shown in the following six plots. The first plot is the raw signal, and the second plot is its autocovariance. See last section, known bugs for more details -- the autocovariance matrix produced by this vector is not positive definite.
 
 ![Raw signal](https://s32.postimg.org/prlicbqmd/raw.png)
+![Autocovariance function](https://s31.postimg.org/bp1nckhqz/autocovariance.png)
 ![transformation vector](https://s31.postimg.org/7v5ktjfwr/transformationvector.png)
 ![noise](https://s32.postimg.org/en227hiph/noise.png)
 ![convolution with raw](https://s32.postimg.org/fqbbl2pjp/transconvolvedwithraw.png)
@@ -99,3 +100,5 @@ where mean = sum{i=0}^{i=n-1} [ (1.0/n)*v[i] ]
 ## Known Issues
 Autocovariance matrices are not positive definite! Autocovariance function of the raw signal here:
 ![Autocovariance function](https://s31.postimg.org/bp1nckhqz/autocovariance.png)
+
+Equation used:
