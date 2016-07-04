@@ -103,4 +103,4 @@ Autocovariance matrices are not positive definite! Autocovariance function of th
 
 Equation used:
 
-![](https://s31.postimg.org/vhisgndln/autocovarianceeqn.gif)
+![](https://s32.postimg.org/flwmlffhh/autcorr2.png)
