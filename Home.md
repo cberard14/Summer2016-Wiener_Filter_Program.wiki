@@ -97,4 +97,5 @@ where mean = sum{i=0}^{i=n-1} [ (1.0/n)*v[i] ]
 
 
 ## Known Issues
-Autocovariance matrices are not positive definite!
+Autocovariance matrices are not positive definite! Autocovariance function of the raw signal here:
+![Autocovariance function](https://s31.postimg.org/bp1nckhqz/autocovariance.png)
