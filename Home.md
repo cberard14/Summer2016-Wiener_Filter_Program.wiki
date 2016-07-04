@@ -44,10 +44,10 @@ Then, the autocovariance matrices for the raw signal and the noise vectors are c
 
 ###Vector Functions
 
-*void GetAutocovarianceVector(vector<double>& v, vector<double>&v_out)*
+**void GetAutocovarianceVector(vector<double>& v, vector<double>&v_out)**
 * accepts vector v of length n, returns vector v_out of length 2*n-1 arranged such that a symmetric circulant matrix is produced with the Toeplitz() function
 
-*void Autocovariance1DReal(vector<double>& v,vector<double>& autocovariance)*
+**void Autocovariance1DReal(vector<double>& v,vector<double>& autocovariance)**
 * accepts vector v of length n, returns the autocovariance of vector v of length n.
 * equation used: 
 
@@ -55,24 +55,24 @@ autocovariance[i] = sum{k=0}^{k=n-1} [ (1.0/(n-1.0))*(v[k]-mean)*(v[k-i]-mean) ]
 
 where mean = sum{i=0}^{i=n-1} [ (1.0/n)*v[i] ]
 
-*void GetRow(DistMatrix<double>& A,int row,vector<double>& v)*
+**void GetRow(DistMatrix<double>& A,int row,vector<double>& v)**
 * accepts matrix A and a row number specified by “row”, returns that row in the form of a vector, v.
 
-*void GetCirculantGeneratingVector(vector<double>& v_original, vector<double>& v_out)*
+**void GetCirculantGeneratingVector(vector<double>& v_original, vector<double>& v_out)**
 * accepts vector v_original of length n, returns a vector v_out of length 2*n-1 such that a circulant matrix is produced by the Toeplitz() function.
 
-*void VectorToDistMatrix(vector<double>& v, DistMatrix<double>& M)*
+**void VectorToDistMatrix(vector<double>& v, DistMatrix<double>& M)**
 	* accepts vector v, returns equivalent column matrix.
 
-*void DistMatrixToVector(DistMatrix<double>& A, vector<double>& v_out)*
+**void DistMatrixToVector(DistMatrix<double>& A, vector<double>& v_out)**
 	* accepts column matrix A, returns equivalent vector v_out
 
 
 ###Matrix Functions
-*void SetSubMatrix(DistMatrix<double>& A,DistMatrix<double>& Asub,int istart,int jstart)*
+**void SetSubMatrix(DistMatrix<double>& A,DistMatrix<double>& Asub,int istart,int jstart)**
 	*  accepts matrix A, returns matrix Asub where Asub is a square portion of A beginning 	at top left corner designated by (istart, jstart)
 
-*void GetAutocovarianceMatrix(DistMatrix<double>& v_data, DistMatrix<double>&  CovarMatrix)*
+**void GetAutocovarianceMatrix(DistMatrix<double>& v_data, DistMatrix<double>&  CovarMatrix)**
 	* Accepts data vector v_data of length n
 	* calls DistMatrixToVector to convert v_data to a column matrix
 	* calls Autocovariance1DReal to get the autocovariance of v_data
@@ -82,17 +82,17 @@ where mean = sum{i=0}^{i=n-1} [ (1.0/n)*v[i] ]
 
 
 !!!!!! swap X and A to adhere to in first, out last convention! !!!!!!
-*void FillBlockToeplitz(DistMatrix<double>& A,DistMatrix<double>& X)*
+**void FillBlockToeplitz(DistMatrix<double>& A,DistMatrix<double>& X)**
 	* accepts matrix of row vectors X
 	* For each row in X, call GetRow to convert that row to a vector object
-	* call GetCirculantGeneratingVector to convert that vector into a 2*n-1 copy that will 		produce a circulant matrix
+	* call GetCirculantGeneratingVector to convert that vector into a 2*n-1 copy that will 	produce a circulant matrix
 	* call Toeplitz to generate that circulant matrix
 	* call SetSubMatrix to set a block of A to the produced circulant matrix
 	* return matrix A that is block circulant (circulant submatrices arranged in a circulant 		arrangement themselves)
 
 ###Wiener Filter 1D Functions
-*void WienerFilter1D(DistMatrix<double>& unlensed, DistMatrix<double>& lense, 
-			DistMatrix<double>& lensed, DistMatrix<double>& noise, 						DistMatrix<double>& recovered)*
+**void WienerFilter1D(DistMatrix<double>& unlensed, DistMatrix<double>& lense, 
+			DistMatrix<double>& lensed, DistMatrix<double>& noise, 						DistMatrix<double>& recovered)**
 
 
 ## Known Issues
