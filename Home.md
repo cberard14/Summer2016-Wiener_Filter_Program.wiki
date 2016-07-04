@@ -76,12 +76,13 @@ where mean = sum{i=0}^{i=n-1} [ (1.0/n)*v[i] ]
 * Accepts data vector v_data of length n
 * calls DistMatrixToVector to convert v_data to a column matrix
 * calls Autocovariance1DReal to get the autocovariance of v_data
-* calls GetAutocovarianceVector to convert this autocovariance vector to a symmetric 		circulant matrix generating vector
+* calls GetAutocovarianceVector to convert this autocovariance vector to a symmetric circulant matrix generating vector
 * calls Toeplitz to produce this matrix
 * returns matrix CovarMatrix
 
 
 !!!!!! swap X and A to adhere to in first, out last convention! !!!!!!
+
 **void FillBlockToeplitz(DistMatrix<double>& A,DistMatrix<double>& X)**
 * accepts matrix of row vectors X
 * For each row in X, call GetRow to convert that row to a vector object
