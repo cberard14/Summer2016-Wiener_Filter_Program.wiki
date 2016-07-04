@@ -51,10 +51,7 @@ Then, the autocovariance matrices for the raw signal and the noise vectors are c
 **void Autocovariance1DReal(vector<double>& v,vector<double>& autocovariance)**
 * accepts vector v of length n, returns the autocovariance of vector v of length n.
 * equation used: 
-
-autocovariance[i] = sum{k=0}^{k=n-1} [ (1.0/(n-1.0))*(v[k]-mean)*(v[k-i]-mean) ]
-
-where mean = sum{i=0}^{i=n-1} [ (1.0/n)*v[i] ]
+![](https://s32.postimg.org/flwmlffhh/autcorr2.png)
 
 **void GetRow(DistMatrix<double>& A,int row,vector<double>& v)**
 * accepts matrix A and a row number specified by “row”, returns that row in the form of a vector, v.
