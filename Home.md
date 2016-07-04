@@ -102,3 +102,5 @@ Autocovariance matrices are not positive definite! Autocovariance function of th
 ![Autocovariance function](https://s31.postimg.org/bp1nckhqz/autocovariance.png)
 
 Equation used:
+
+![](https://s31.postimg.org/vhisgndln/autocovarianceeqn.gif)
