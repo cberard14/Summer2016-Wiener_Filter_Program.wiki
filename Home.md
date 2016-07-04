@@ -59,7 +59,7 @@ where mean = sum{i=0}^{i=n-1} [ (1.0/n)*v[i] ]
 * accepts matrix A and a row number specified by “row”, returns that row in the form of a vector, v.
 
 **void GetCirculantGeneratingVector(vector<double>& v_original, vector<double>& v_out)**
-* accepts vector v_original of length n, returns a vector v_out of length 2*n-1 such that a circulant matrix is produced by the Toeplitz() function.
+* accepts vector v_original of length n, returns a vector v_out of length 2n-1 such that a circulant matrix is produced by the Toeplitz() function.
 
 **void VectorToDistMatrix(vector<double>& v, DistMatrix<double>& M)**
 	* accepts vector v, returns equivalent column matrix.
