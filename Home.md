@@ -62,33 +62,33 @@ where mean = sum{i=0}^{i=n-1} [ (1.0/n)*v[i] ]
 * accepts vector v_original of length n, returns a vector v_out of length 2n-1 such that a circulant matrix is produced by the Toeplitz() function.
 
 **void VectorToDistMatrix(vector<double>& v, DistMatrix<double>& M)**
-	* accepts vector v, returns equivalent column matrix.
+* accepts vector v, returns equivalent column matrix.
 
 **void DistMatrixToVector(DistMatrix<double>& A, vector<double>& v_out)**
-	* accepts column matrix A, returns equivalent vector v_out
+* accepts column matrix A, returns equivalent vector v_out
 
 
 ###Matrix Functions
 **void SetSubMatrix(DistMatrix<double>& A,DistMatrix<double>& Asub,int istart,int jstart)**
-	*  accepts matrix A, returns matrix Asub where Asub is a square portion of A beginning 	at top left corner designated by (istart, jstart)
+*  accepts matrix A, returns matrix Asub where Asub is a square portion of A beginning 	at top left corner designated by (istart, jstart)
 
 **void GetAutocovarianceMatrix(DistMatrix<double>& v_data, DistMatrix<double>&  CovarMatrix)**
-	* Accepts data vector v_data of length n
-	* calls DistMatrixToVector to convert v_data to a column matrix
-	* calls Autocovariance1DReal to get the autocovariance of v_data
-	* calls GetAutocovarianceVector to convert this autocovariance vector to a symmetric 		circulant matrix generating vector
-	* calls Toeplitz to produce this matrix
-	* returns matrix CovarMatrix
+* Accepts data vector v_data of length n
+* calls DistMatrixToVector to convert v_data to a column matrix
+* calls Autocovariance1DReal to get the autocovariance of v_data
+* calls GetAutocovarianceVector to convert this autocovariance vector to a symmetric 		circulant matrix generating vector
+* calls Toeplitz to produce this matrix
+* returns matrix CovarMatrix
 
 
 !!!!!! swap X and A to adhere to in first, out last convention! !!!!!!
 **void FillBlockToeplitz(DistMatrix<double>& A,DistMatrix<double>& X)**
-	* accepts matrix of row vectors X
-	* For each row in X, call GetRow to convert that row to a vector object
-	* call GetCirculantGeneratingVector to convert that vector into a 2*n-1 copy that will 	produce a circulant matrix
-	* call Toeplitz to generate that circulant matrix
-	* call SetSubMatrix to set a block of A to the produced circulant matrix
-	* return matrix A that is block circulant (circulant submatrices arranged in a circulant 		arrangement themselves)
+* accepts matrix of row vectors X
+* For each row in X, call GetRow to convert that row to a vector object
+* call GetCirculantGeneratingVector to convert that vector into a 2*n-1 copy that will 	produce a circulant matrix
+* call Toeplitz to generate that circulant matrix
+* call SetSubMatrix to set a block of A to the produced circulant matrix
+* return matrix A that is block circulant (circulant submatrices arranged in a circulant 		arrangement themselves)
 
 ###Wiener Filter 1D Functions
 **void WienerFilter1D(DistMatrix<double>& unlensed, DistMatrix<double>& lense, 
