@@ -31,9 +31,10 @@ The Readfiles directory contains a matrix "rawsignal.txt" which serves as the ra
 After grabbing the first row of the raw signal data, and noise data, the observable vector is formed by convolving the raw signal with the transformation vector, and then adding the noise, as shown in the following six plots. The first plot is the raw signal, and the second plot is its autocovariance. See last section, known bugs for more details -- the autocovariance matrix produced by this vector is not positive definite.
 
 ![Raw signal](https://s32.postimg.org/prlicbqmd/raw.png)
-![Autocovariance function](https://s31.postimg.org/bp1nckhqz/autocovariance.png)
+![Autocovariance function](https://s32.postimg.org/6lmgnq3yt/signalcovariance.png)
 ![transformation vector](https://s31.postimg.org/7v5ktjfwr/transformationvector.png)
 ![noise](https://s32.postimg.org/en227hiph/noise.png)
+![Noise Autocovariance function](https://s32.postimg.org/9jq3mdln9/noisecovariance.png)
 ![convolution with raw](https://s32.postimg.org/fqbbl2pjp/transconvolvedwithraw.png)
 ![observable](https://s32.postimg.org/4m5y600sl/convolvedsigplusnoise.png)
 
@@ -95,9 +96,3 @@ Then, the autocovariance matrices for the raw signal and the noise vectors are c
 
 
 ## Known Issues
-Autocovariance matrices are not positive definite! Autocovariance function of the raw signal here:
-![Autocovariance function](https://s31.postimg.org/bp1nckhqz/autocovariance.png)
-
-Equation used:
-
-![](https://s32.postimg.org/flwmlffhh/autcorr2.png)
