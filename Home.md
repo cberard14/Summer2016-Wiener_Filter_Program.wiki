@@ -52,6 +52,7 @@ Then, the autocovariance matrices for the raw signal and the noise vectors are c
 **void Autocovariance1DReal(vector<double>& v,vector<double>& autocovariance)**
 * accepts vector v of length n, returns the autocovariance of vector v of length n.
 * equation used: 
+
 ![](https://s32.postimg.org/8z5zm18p1/autocovarianceeqn.gif)
 
 **void GetRow(DistMatrix<double>& A,int row,vector<double>& v)**
@@ -112,7 +113,7 @@ And this leads to a good approximation of the original signal.
 However, when mean is set to be a double, the inverse matrix blows up:
 ![](https://s31.postimg.org/50q96iu97/matrixinversion3.png)
 
-with small (but positive) eigenvalues.
+with one very small eigenvalue.
 ![](https://s32.postimg.org/gyfx89k4l/sumdoubleeigvals2.png)
 
 This leads to a poor approximation of the original signal:
