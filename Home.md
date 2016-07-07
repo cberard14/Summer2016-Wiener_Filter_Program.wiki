@@ -120,4 +120,4 @@ This leads to a poor approximation of the original array:
 ![](https://s32.postimg.org/hxl3crjud/figure_1.png)
 
 The effect is even more pronounced with the example given in the introduction:
-![](https://s31.postimg.org/66he32hhn/extraction.png)
+![](https://s32.postimg.org/478twwaad/extyract.png)
