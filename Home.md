@@ -107,7 +107,7 @@ When the mean is set to be an integer, the filter matrix and its inverse are:
 with the eigenvalues of the filter matrix:
 ![](https://s31.postimg.org/6ppqrlquj/suminteigvals.png)
 
-And this leads to a good approximation of the original signal.
+And this leads to a good approximation of the original array of numbers, "raw".
 ![](https://s31.postimg.org/9974wtqnv/wienerfilter1.png)
 
 However, when mean is set to be a double, the inverse matrix blows up:
@@ -116,5 +116,8 @@ However, when mean is set to be a double, the inverse matrix blows up:
 with one very small eigenvalue.
 ![](https://s32.postimg.org/gyfx89k4l/sumdoubleeigvals2.png)
 
-This leads to a poor approximation of the original signal:
+This leads to a poor approximation of the original array:
 ![](https://s32.postimg.org/hxl3crjud/figure_1.png)
+
+The effect is even more pronounced with the example given in the introduction:
+![](https://s31.postimg.org/66he32hhn/extraction.png)
