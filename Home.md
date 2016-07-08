@@ -18,9 +18,9 @@ The command to run it (in a debugjob) is:
 runjob --np 1 --ranks-per-node=1 --cwd=$PWD : $PWD/WF1D --raw ./Readfiles/rawsignal.txt --noise       ./Readfiles/noise.txt --transformation ./Readfiles/transformation.txt --print_intermediate true 
 
 ### Scaling
-
-Running on GPC at Scinet, a simple inversion program using the HPDInverse() function scales as follows:
-![HPDInverse scaling](https://s31.postimg.org/ilvbi2i0b/scalingtest.png)
+The most intensive step in Wiener Filtering is the matrix inversion. The HPDInverse() function (labelled "HPD") and SymmetricInverse() functions ("symm") scale as follows:
+![scaling](https://s31.postimg.org/ilvbi2i0b/scalingtest.png)
+Although covariance matrices are Hermitian positive definite by definition, numerical noise can lead to small non-zero, sometimes negative (ex. -1.0e-15) eigenvalues. In this case the HPDInverse() function throws an exception, and so the alternative is the SymmetricInverse() function which features slightly worse scaling but allows the matrix to be inverted without changing its eigenvalues.  
 
 ### Updates
 #### June 28, 2016 (& Coverage of past work)
@@ -28,7 +28,7 @@ Wiki entry and Git repository created. Test files can be found in the "Readfiles
 
 The Readfiles directory contains a matrix "rawsignal.txt" which serves as the raw data. Each row in this matrix is a realization (or measurement) of some simulated process. For brevity, the main program works with the first row only. Similarly, there is a noise matrix "noise.txt" whose rows are measurements, and so we only work with the first row to keep the example simple. The vector "transformation.txt" is the vector we wish to convolve with one row of the rawsignal.txt data. 
 
-After grabbing the first row of the raw signal data, and noise data, the observable vector is formed by convolving the raw signal with the transformation vector, and then adding the noise, as shown in the following six plots. The first plot is the raw signal, and the second plot is its autocovariance. See last section, known bugs for more details -- the autocovariance matrix produced by this vector is not positive definite.
+After grabbing the first row of the raw signal data, and noise data, the observable vector is formed by convolving the raw signal with the transformation vector, and then adding the noise, as shown in the following six plots. The first plot is the raw signal, and the second plot is its autocovariance. The "transformation" vector is the array the original signal was convolved with, the noise added is depicted in the following plot, and then afterwards its covariance. The convolution of the raw signal and the transformation vector is shown, then with noise added to produce the "observable" -- that is, the simulated data.
 
 ![Raw signal](https://s32.postimg.org/prlicbqmd/raw.png)
 ![Autocovariance function](https://s32.postimg.org/6lmgnq3yt/signalcovariance.png)
@@ -38,15 +38,15 @@ After grabbing the first row of the raw signal data, and noise data, the observa
 ![convolution with raw](https://s32.postimg.org/fqbbl2pjp/transconvolvedwithraw.png)
 ![observable](https://s32.postimg.org/4m5y600sl/convolvedsigplusnoise.png)
 
-Then, the autocovariance matrices for the raw signal and the noise vectors are created, and used to form the Wiener Filter. The result of this filtering is shown below:
+The result of filtering one realization of data is shown below. One realization simply means there is only one "raw" signal, one noise estimate -- that is, only one "measurement" for each.
 
 ![recovered vs raw](https://s32.postimg.org/8pnbsanrp/recoveredvsraw.png)
 
 When multiple realizations of the original array, and noise respectively, are used to calculate the autocovariance, the result is better filtering:
 ![](https://s31.postimg.org/4eetkyp8r/singlevsmulti.png)
 The blue line has a root mean square error of 0.69, the red line of 0.069.
-## Documentation
 
+## Documentation
 ###Vector Functions
 
 **void GetAutocovarianceVector(vector<double>& v, vector<double>&v_out)**
