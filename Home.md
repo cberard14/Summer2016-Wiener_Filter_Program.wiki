@@ -20,7 +20,7 @@ runjob --np 1 --ranks-per-node=1 --cwd=$PWD : $PWD/WF1D --raw ./Readfiles/rawsig
 ### Scaling
 
 Running on GPC at Scinet, a simple inversion program using the HPDInverse() function scales as follows:
-![HPDInverse scaling](https://s32.postimg.org/ipgvs51th/scalinglinear.png)
+![HPDInverse scaling](https://s31.postimg.org/ilvbi2i0b/scalingtest.png)
 
 ### Updates
 #### June 28, 2016 (& Coverage of past work)
