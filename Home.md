@@ -42,6 +42,9 @@ Then, the autocovariance matrices for the raw signal and the noise vectors are c
 
 ![recovered vs raw](https://s32.postimg.org/8pnbsanrp/recoveredvsraw.png)
 
+When multiple realizations of the original array, and noise respectively, are used to calculate the autocovariance, the result is better filtering:
+![](https://s31.postimg.org/4eetkyp8r/singlevsmulti.png)
+The blue line has a root mean square error of 0.69, the red line of 0.069.
 ## Documentation
 
 ###Vector Functions
