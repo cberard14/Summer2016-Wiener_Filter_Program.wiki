@@ -23,6 +23,27 @@ The most intensive step in Wiener Filtering is the matrix inversion. The HPDInve
 Although covariance matrices are Hermitian positive definite by definition, numerical noise can lead to small non-zero, sometimes negative (ex. -1.0e-15) eigenvalues. In this case the HPDInverse() function throws an exception, and so the alternative is the SymmetricInverse() function which features slightly worse scaling but allows the matrix to be inverted without changing its eigenvalues.  
 
 ### Updates
+#### July 19, 2016
+##### Towards a Wiener Filter Program for finding a lensing function
+For this task I'm looking to replicate the results Daniel is getting. The first part of this task is to come up with a lensing operator to produce the same simulated dynamic spectrum that he gets, so that when I'm able to come up with an estimate of the lense it should match the results he gets, as well as (of course) the actual lense he used. Ignoring the addition of noise for the moment, the plot below is of y=H*x in my program, where H is the lensing operator (100x10,000) and x is an array of length 10,000, y of 100. It is matched up with the same result Daniel gets.
+
+![](https://s31.postimg.org/ie1kt45q3/dots_matrixmultiplication_vs_danielsfunction.png)
+
+As can be seen, the points line up very closely. Recovering the original signal with the Wiener Filter leads to good approximation of the original array, x:
+
+![](https://s32.postimg.org/jf4soqgad/recovered_unlensed.png)
+
+zoomed:
+
+![](https://s31.postimg.org/6239td797/recoveredarray_zoomed.png)
+
+When noise is multiplied by 100, the recovered x through Wiener Filtering has a larger RMSE value but is still a very close approximation to the original values:
+
+![](https://s32.postimg.org/pw0hjzwk5/extracted.png)
+
+Now that we have established that the lensing operator is correct, and that the Wiener Filter program can adequately work with this type of signal extraction (where the original dynamic spectrum, x, was lensed, instead of convolved with another array), the task is to approximate the lense. This will be done following Hirata & Seljak 2002. The only thing missing is the covariance of the lensing function.
+
+
 #### June 28, 2016 (& Coverage of past work)
 Wiki entry and Git repository created. Test files can be found in the "Readfiles" directory, source code in the "src" directory, headers in the "include" directory. 
 
