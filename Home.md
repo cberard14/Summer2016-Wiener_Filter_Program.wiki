@@ -11,7 +11,7 @@
 - Update documentation with weak scaling tests (fixed number of matrix elements per node)
 
 ## Introduction
-This purpose of this project is to write a 1-, 2-, and possibly 3-dimensional Wiener Filtering program that will essentially function as a black box. What differentiates this program from other projects with similar intent is that the goal here is to tackle the most expensive step -- the inversion of what can be a very large matrix -- through brute force rather than a fourier transform or through iterative algorithms. This approach has the advantage of being accurate for a wider variety of problems, such as problems where the noise is not isotropic (in other words, it might depend on its position), or the process being studied is not stationary.
+This purpose of this project is to write a 1-, 2-, and possibly 3-dimensional Wiener Filtering program that will essentially function as a black box. What differentiates this program from other projects with similar intent is that the goal here is to tackle the most expensive step -- the inversion of what can be a very large matrix -- through brute force rather than a fourier transform. This approach has the advantage of being accurate for a wider variety of problems, such as problems where the noise is not isotropic (in other words, it might depend on its position), or the process being studied is not stationary.
 
 To do this, we rely on the tools provided in the massively parallel, open source linear algebra library [Elemental](http://libelemental.org/documentation/), as well as the computing power available at [Scinet](https://wiki.scinet.utoronto.ca/wiki/index.php/SciNet_User_Support_Library).
 
