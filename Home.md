@@ -28,7 +28,7 @@ The command to run it (in a debugjob) is:
 runjob --np 1 --ranks-per-node=1 --cwd=$PWD : $PWD/WF1D --raw ./Readfiles/rawsignal.txt --noise       ./Readfiles/noise.txt --transformation ./Readfiles/transformation.txt --print_intermediate true 
 
 ### Scaling
-** PLEASE NOTE: This scaling is incorrect as of August 23rd! Found a bug which interfered with scaling and memory usage during inversion. New scaling plots to appear likely Tuesday September 6th**
+* PLEASE NOTE: This scaling is incorrect as of August 23rd! Found a bug which interfered with scaling and memory usage during inversion. New scaling plots to appear likely Tuesday September 6th*
 
 The most intensive step in Wiener Filtering is the matrix inversion, which scales as O(n^3). The HPDInverse() function (labelled "HPD") is only relevant for our project, as the only matrices we will be inverting will be Hermitian positive-definite (that is, HPD). Scaling was tested for the inversion of a 50,000x50,000 matrix on GPC and BGQ on Scinet. "Max procs" means the maximum number of MPI processes per node were invoked; "max threads" means the maximum number of threads per core were invoked.
 ![scaling](https://s32.postimg.org/geu0j8lc5/updatedscaling.png)
